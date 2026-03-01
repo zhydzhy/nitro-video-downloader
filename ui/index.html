@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nitro Video Downloader</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <section class="card">
+      <h1>Nitro Video Downloader</h1>
+
+      <label>视频链接</label>
+      <input id="url" placeholder="粘贴视频链接" />
+
+      <div class="row">
+        <div>
+          <label>模式</label>
+          <select id="cookieMode">
+            <option value="auto" selected>auto</option>
+            <option value="cookies.txt">cookies.txt</option>
+            <option value="none">none</option>
+          </select>
+        </div>
+        <div>
+          <label>输出目录</label>
+          <input id="output" />
+        </div>
+      </div>
+
+      <div class="row" id="cookieRow" style="display:none">
+        <div style="flex:1">
+          <label>Cookie 文件</label>
+          <input id="cookieFile" placeholder="C:\\...\\cookies.txt" />
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <label class="switch">
+          <input id="autoOpen" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+        <span class="switch-text">下载完成后自动打开输出目录</span>
+      </div>
+
+      <button id="start">开始下载</button>
+
+      <div class="progress"><div id="bar"></div></div>
+      <div id="status">就绪</div>
+
+      <div class="history-head">
+        <h3>下载历史</h3>
+        <button id="clearHistory" class="ghost">清空</button>
+      </div>
+      <div id="history" class="history"></div>
+    </section>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
